@@ -1,0 +1,10 @@
+password
+msfadmin
+user
+postgres
+service
+tomcat
+123456
+admin
+letmein
+qwerty
