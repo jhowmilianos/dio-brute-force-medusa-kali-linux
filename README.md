@@ -34,15 +34,11 @@ As máquinas Kali Linux e Metasploitable foram iniciadas no VirtualBox, conectad
 ping -c 4 192.168.56.101
 nmap -sV -p 21,80,139,445 192.168.56.101
 ```
-
-<img width="526" height="196" alt="image" src="https://github.com/user-attachments/assets/55d42086-c947-4271-84e5-f09be6ad82b3" />
-
-
-
+<img width="529" height="195" alt="01-ping" src="https://github.com/user-attachments/assets/fc89e183-1806-4dcf-9521-eeca0cd43a51" />
 
 O teste retornou 4 pacotes transmitidos e 4 recebidos, com 0% de perda, confirmando a comunicação entre o Kali Linux e o Metasploitable.
 
-[colar o print do nmap aqui]
+<img width="766" height="270" alt="02-nmap" src="https://github.com/user-attachments/assets/039cd190-1696-4743-a6ba-ce9c9ab4fe9a" />
 
 Serviços identificados no alvo:
 
@@ -84,7 +80,8 @@ qwerty
 EOF
 ```
 
-[colar o print das wordlists aqui]
+<img width="468" height="545" alt="03-wordlists" src="https://github.com/user-attachments/assets/5b955d4c-eaa3-4aa6-b4e3-b6b5c820a9b0" />
+<img width="185" height="196" alt="03b-senhas" src="https://github.com/user-attachments/assets/35d46cda-fd70-48b0-bcb8-55a26822922f" />
 
 ## 3. Força bruta no FTP com Medusa
 
@@ -102,7 +99,7 @@ medusa -h 192.168.56.101 -U usuarios.txt -P senhas.txt -M ftp -t 4 -f -O resulta
 - `-f` — encerra o teste ao encontrar a primeira credencial válida;
 - `-O resultado-ftp.txt` — salva o resultado em arquivo.
 
-[colar o print da execução/resultado do FTP aqui]
+<img width="1285" height="322" alt="04-ftp-sucesso" src="https://github.com/user-attachments/assets/44401f3f-0539-4156-90b4-1fb9d75998bb" />
 
 ### Resultado
 
@@ -118,7 +115,7 @@ curl -s http://192.168.56.101/dvwa/login.php | grep -i -E "form|input|user_token
 
 O formulário utiliza o método `POST` para `login.php`, com os campos `username`, `password` e o botão `Login`.
 
-[colar o print da inspeção do formulário do DVWA aqui]
+<img width="682" height="223" alt="05-dvwa-formulario" src="https://github.com/user-attachments/assets/c9e2327f-cf74-433e-9061-b8008c232379" />
 
 Também foi confirmado que uma tentativa com senha incorreta retorna a mensagem `Login failed`, utilizada como sinal de falha (`DENY-SIGNAL`) na automação. Em um teste inicial com senha incorreta, o módulo `web-form` do Medusa retornou erro HTTP 302, pois o DVWA redireciona a resposta do login; por isso, a automação do formulário foi validada com uma ferramenta que trata esse comportamento.
 
@@ -134,7 +131,7 @@ hydra -L usuarios.txt -P senhas.txt -t 4 -f -o resultado-dvwa.txt 192.168.56.101
 - `^USER^` e `^PASS^` — posições onde cada usuário e senha são inseridos;
 - `F=Login failed` — mensagem que indica falha de autenticação.
 
-[colar o print da execução/resultado do DVWA aqui]
+<img width="1357" height="227" alt="10-dvwa-sucesso" src="https://github.com/user-attachments/assets/e953af50-d97c-436a-bbd0-e007ecb99a5c" />
 
 ### Resultado
 
@@ -150,7 +147,7 @@ enum4linux -U 192.168.56.101 | tee enum-smb.txt
 
 A enumeração retornou diversas contas do sistema e também usuários relevantes para o teste, como `msfadmin`, `user`, `postgres`, `service` e `tomcat55`.
 
-[colar o print da enumeração de usuários do SMB aqui]
+<img width="440" height="547" alt="11-smb-enumeracao" src="https://github.com/user-attachments/assets/3b4cf92b-03aa-4198-8b7f-5028263c3cbb" />
 
 Em seguida, foi executado o password spraying: uma única senha (`msfadmin`) testada contra vários usuários enumerados, em vez de muitas senhas contra um único usuário. Essa técnica reduz o número de falhas por conta e, em ambientes reais, pode evitar bloqueios por tentativas repetidas.
 
@@ -176,7 +173,8 @@ medusa -h 192.168.56.101 -U usuarios-smb.txt -p msfadmin -M smbnt -t 2 -f -O res
 
 O password spraying encontrou uma credencial válida no SMB: usuário `msfadmin` com a senha `msfadmin`, indicada pela linha `ACCOUNT FOUND: [smbnt] Host: 192.168.56.101 User: msfadmin Password: msfadmin [SUCCESS (ADMIN$ - Access Allowed)]`. Além de confirmar a credencial, o resultado mostra acesso permitido ao compartilhamento administrativo `ADMIN$`, reforçando o impacto de senhas fracas em serviços de compartilhamento.
 
-[colar o print do resultado do SMB aqui]
+<img width="1137" height="176" alt="12-smb-sucesso" src="https://github.com/user-attachments/assets/22a70cfe-252f-4c2f-9549-cc118b9db958" />
+
 
 ## 6. Análise e medidas de defesa
 
