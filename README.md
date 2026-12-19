@@ -2,7 +2,7 @@
 
 Desafio prático do Bootcamp Santander Cibersegurança da DIO.
 
-> **Aviso:** laboratório realizado em ambiente controlado e isolado no VirtualBox, com máquinas virtuais próprias para estudo. As técnicas descritas devem ser aplicadas somente em sistemas para os quais exista autorização expressa.
+> **Aviso:** laboratório realizado em ambiente controlado e isolado no VirtualBox, com máquinas virtuais próprias para estudo. 
 
 ## Objetivo
 
@@ -35,7 +35,10 @@ ping -c 4 192.168.56.101
 nmap -sV -p 21,80,139,445 192.168.56.101
 ```
 
-[colar o print do ping aqui]
+<img width="526" height="196" alt="image" src="https://github.com/user-attachments/assets/55d42086-c947-4271-84e5-f09be6ad82b3" />
+
+
+
 
 O teste retornou 4 pacotes transmitidos e 4 recebidos, com 0% de perda, confirmando a comunicação entre o Kali Linux e o Metasploitable.
 
